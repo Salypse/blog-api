@@ -38,7 +38,7 @@ module.exports = {
         },
       });
 
-      await prisma.comment.create({
+      const comment = await prisma.comment.create({
         data: {
           message: req.body.commentMessage,
           authorId: req.user.id,
@@ -46,7 +46,7 @@ module.exports = {
         },
       });
 
-      return res.status(204).send();
+      return res.status(201).json({data: {comment}});
     } catch (error) {
       return next(error);
     }
