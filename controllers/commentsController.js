@@ -44,9 +44,10 @@ module.exports = {
           authorId: req.user.id,
           postId: post.id,
         },
+        include: { author: { select: { username: true } } },
       });
 
-      return res.status(201).json({data: {comment}});
+      return res.status(201).json({ data: { comment } });
     } catch (error) {
       return next(error);
     }
