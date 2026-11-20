@@ -23,7 +23,10 @@ module.exports = {
         where: { id: Number(req.params.postId), isPublished: true },
         include: {
           author: { select: { username: true } },
-          comments: { include: { author: { select: { username: true } } } },
+          comments: {
+            include: { author: { select: { username: true } } },
+            orderBy: { createdAt: "desc" },
+          },
         },
       });
 
