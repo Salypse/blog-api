@@ -15,6 +15,9 @@ module.exports = {
       const comments = await prisma.comment.findMany({
         where: { postId: post.id },
         include: { author: { select: { username: true } } },
+        orderBy: {
+          createdAt: "desc",
+        },
       });
 
       return res.status(200).json({ data: { comments } });

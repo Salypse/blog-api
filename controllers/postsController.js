@@ -8,6 +8,7 @@ module.exports = {
       const posts = await prisma.post.findMany({
         where: { isPublished: true },
         include: { author: { select: { username: true } } },
+        orderBy: { createdAt: "desc" },
       });
 
       return res.status(200).json({ data: { posts } });
