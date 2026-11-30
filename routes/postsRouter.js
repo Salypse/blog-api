@@ -9,6 +9,8 @@ const postValidator = require("../validators/postValidator");
 postsRouter.get("/", optionalAuth, postsController.getPublishedPosts);
 postsRouter.get("/:postId", optionalAuth, postsController.getPublishedPost);
 
+postsRouter.get("/admin", requiredAuth, isAdmin, postsController.getAllPosts);
+
 // POST
 postsRouter.post(
   "/",
@@ -28,10 +30,5 @@ postsRouter.put(
 );
 
 // DELETE
-postsRouter.delete(
-  "/:postId",
-  requiredAuth,
-  isAdmin,
-  postsController.deletePost,
-);
+postsRouter.delete("/:postId", requiredAuth, isAdmin, postsController.deletePost);
 module.exports = postsRouter;

@@ -17,6 +17,19 @@ module.exports = {
     }
   },
 
+  async getAllPosts(req, res, next) {
+    try {
+      const posts = await prisma.post.findMany({
+        include: { author: { select: { username: true } } },
+        orderBy: { createdAt: "desc" },
+      });
+
+      return res.status(200).json({ data: { posts } });
+    } catch (error) {
+      return next(error);
+    }
+  },
+
   async getPublishedPost(req, res, next) {
     try {
       const post = await prisma.post.findUniqueOrThrow({
