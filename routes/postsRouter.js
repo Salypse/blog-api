@@ -29,6 +29,15 @@ postsRouter.put(
   postsController.putPost,
 );
 
+// PATCH
+postsRouter.patch(
+  "/:postId/publish",
+  requiredAuth,
+  isAdmin,
+  postValidator.validatePost,
+  postsController.togglePublished,
+);
+
 // DELETE
 postsRouter.delete("/:postId", requiredAuth, isAdmin, postsController.deletePost);
 module.exports = postsRouter;

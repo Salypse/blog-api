@@ -105,6 +105,32 @@ module.exports = {
     }
   },
 
+  // PATCH request functions
+  async togglePublished(req, res, next) {
+    try {
+      const user = req.user;
+
+      const post = await prisma.post.findUniqueOrThrow({
+        where: {
+          id: Number(req.params.postId),
+        },
+      });
+
+      await prisma.post.update({
+        where: {
+          id: Number(req.params.postId),
+        },
+        data: {
+          isPublished: post.isPublished ? false : true,
+        },
+      });
+
+      return res.status(200).json({ data: { message: "Post updates successfully." } });
+    } catch (error) {
+      return next(error);
+    }
+  },
+
   // DELETE request functions
   async deletePost(req, res, next) {
     try {
