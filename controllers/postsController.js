@@ -49,6 +49,27 @@ module.exports = {
     }
   },
 
+  async getPost(req, res, next) {
+    try {
+      const post = await prisma.post.findUniqueOrThrow({
+        where: { id: Number(req.params.postId) },
+        include: {
+          author: {
+            select: { username: true },
+          },
+          comments: {
+            include: { author: { select: { username: true } } },
+            orderBy: { createdAt: "desc" },
+          },
+        },
+      });
+
+      return res.status(200).json({ data: { post } });
+    } catch (error) {
+      return next(error);
+    }
+  },
+
   // POST Request functions
   async postNewPost(req, res, next) {
     const errors = validationResult(req);

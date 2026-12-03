@@ -7,7 +7,9 @@ const postValidator = require("../validators/postValidator");
 
 // GET
 postsRouter.get("/", optionalAuth, postsController.getPublishedPosts);
+
 postsRouter.get("/admin", requiredAuth, isAdmin, postsController.getAllPosts);
+postsRouter.get("/admin/:postId", requiredAuth, isAdmin, postsController.getPost);
 
 postsRouter.get("/:postId", optionalAuth, postsController.getPublishedPost);
 
