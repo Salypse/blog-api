@@ -88,18 +88,20 @@ module.exports = {
 
   // DELETE request functions
   async deleteComment(req, res, next) {
+    const isAdmin = req.user.isAdmin;
+
     try {
       const post = await prisma.post.findUniqueOrThrow({
         where: {
           id: Number(req.params.postId),
-          isPublished: true,
+          ...(isAdmin ? {} : { isPublished: true }),
         },
       });
 
       await prisma.comment.delete({
         where: {
           id: Number(req.params.commentId),
-          authorId: req.user.id,
+          ...(isAdmin ? {} : { authorId: req.user.id }),
           postId: post.id,
         },
       });
